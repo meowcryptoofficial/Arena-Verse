@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="ArenaVerse — compete, connect, and build your legacy.">
+  <title>ArenaVerse — One Universe. Endless Battles.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ArenaVerse home"><span class="brand-mark">AV</span><span>ARENA<span class="brand-accent">VERSE</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#tournaments">Tournaments</a>
+      <a href="#teams">Teams</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#profile">My Profile</a>
+      <button class="button button-small" id="authNavButton">Login / Sign Up</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> BANGLADESH GAMING COMMUNITY</p>
+        <h1>YOUR BATTLE.<br><span class="gradient-text">YOUR LEGACY.</span></h1>
+        <p class="hero-copy">Find your squad. Enter the arena. Rise through the ranks.</p>
+        <div class="hero-actions">
+          <a class="button" href="#tournaments">Explore Tournaments</a>
+          <button class="button button-ghost" id="heroJoinButton">Create Your Account</button>
+        </div>
+        <div class="hero-note">START WITH FREE FIRE · BUILT FOR THE COMMUNITY</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-core"><span>AV</span><small>ENTER THE ARENA</small></div>
+        <div class="floating-tag tag-one">PLAY</div><div class="floating-tag tag-two">COMPETE</div><div class="floating-tag tag-three">CONQUER</div>
+      </div>
+    </section>
+
+    <section class="ticker"><span>ONE UNIVERSE</span><b>✦</b><span>ENDLESS BATTLES</span><b>✦</b><span>ONE COMMUNITY</span><b>✦</b><span>YOUR LEGACY</span></section>
+
+    <section class="section" id="tournaments">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BATTLEGROUND</p><h2>Featured <span class="gradient-text">Tournaments</span></h2><p class="muted">Find your next challenge and claim your place.</p></div>
+        <button class="button button-ghost button-small" id="refreshTournaments">Refresh</button>
+      </div>
+      <div class="card-grid" id="tournamentGrid"><div class="empty-state">Loading tournaments...</div></div>
+    </section>
+
+    <section class="section split-section" id="teams">
+      <div><p class="eyebrow">STRONGER TOGETHER</p><h2>Build your <span class="gradient-text">Squad.</span></h2><p class="muted">Create a team, share your invite code, and bring your best players into the arena.</p>
+        <div class="hero-actions"><button class="button" id="createTeamButton">Create a Team</button><button class="button button-ghost" id="joinTeamButton">Join a Team</button></div>
+      </div>
+      <div class="panel team-panel">
+        <div class="panel-icon">✦</div><h3>Your team hub</h3><p class="muted">Your teams and invite codes will appear here after you sign in.</p>
+        <div id="myTeams" class="team-list"><p class="small-muted">Sign in to view your teams.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="leaderboard">
+      <div class="section-heading"><div><p class="eyebrow">THE TOP PLAYERS</p><h2>Hall of <span class="gradient-text">Fame</span></h2><p class="muted">Points and kills recorded by tournament admins.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>FREE FIRE UID</th><th>POINTS</th><th>KILLS</th></tr></thead><tbody id="leaderboardBody"><tr><td colspan="5" class="table-empty">Leaderboard will appear when results are published.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section account-section" id="profile">
+      <div class="section-heading"><div><p class="eyebrow">PLAYER CONTROL CENTER</p><h2>Player <span class="gradient-text">Account</span></h2><p class="muted">Manage your profile and tournament activity.</p></div></div>
+      <div class="account-grid">
+        <div class="panel" id="authPanel">
+          <h3 id="authTitle">Welcome to ArenaVerse</h3>
+          <p class="muted" id="authDescription">Create an account or sign in to join the community.</p>
+          <form id="authForm" class="form-stack">
+            <label>Email address<input type="email" id="authEmail" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>Password<input type="password" id="authPassword" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"></label>
+            <div id="signupFields" class="form-stack hidden">
+              <label>Player name<input type="text" id="displayName" maxlength="30" placeholder="Your in-game name"></label>
+              <label>Free Fire UID<input type="text" id="freeFireUid" maxlength="32" placeholder="Your numeric UID"></label>
+            </div>
+            <button class="button" id="authSubmit" type="submit">Sign In</button>
+          </form>
+          <button class="text-button" id="authModeToggle">New here? Create an account</button>
+          <button class="text-button hidden" id="signOutButton">Sign Out</button>
+        </div>
+        <div class="panel">
+          <h3>Player profile</h3>
+          <div id="profileDetails" class="profile-details"><p class="muted">Sign in to view your player profile.</p></div>
+          <form id="profileForm" class="form-stack hidden">
+            <label>Player name<input id="editDisplayName" maxlength="30" required></label>
+            <label>Free Fire UID<input id="editFreeFireUid" maxlength="32"></label>
+            <button class="button button-small" type="submit">Save Profile</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section admin-section hidden" id="admin">
+      <div class="section-heading"><div><p class="eyebrow">CONTROL ROOM</p><h2>Admin <span class="gradient-text">Dashboard</span></h2><p class="muted">Create tournaments and publish player results.</p></div><span class="admin-pill">ADMIN ACCESS</span></div>
+      <div class="account-grid">
+        <div class="panel">
+          <h3>Create tournament</h3>
+          <form id="tournamentForm" class="form-stack">
+            <label>Tournament name<input id="tName" required maxlength="80" placeholder="ArenaVerse Open #01"></label>
+            <label>Game mode<select id="tMode"><option value="solo">Solo</option><option value="duo">Duo</option><option value="squad">Squad</option></select></label>
+            <label>Start date and time<input id="tStart" type="datetime-local" required></label>
+            <label>Maximum entries<input id="tSlots" type="number" min="2" max="500" value="48" required></label>
+            <label>Prize details<input id="tPrize" maxlength="120" placeholder="Prize details to be announced"></label>
+            <label>Registration status<select id="tStatus"><option value="open">Open</option><option value="upcoming">Coming soon</option><option value="closed">Closed</option></select></label>
+            <button class="button" type="submit">Publish Tournament</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Publish player result</h3>
+          <form id="resultForm" class="form-stack">
+            <label>Tournament<select id="resultTournament" required><option value="">Select a tournament</option></select></label>
+            <label>Player Free Fire UID<input id="resultUid" required placeholder="Player UID"></label>
+            <label>Placement<input id="resultPlacement" type="number" min="1" max="1000" required placeholder="1"></label>
+            <label>Kills<input id="resultKills" type="number" min="0" max="100" required placeholder="5"></label>
+            <label>Points<input id="resultPoints" type="number" min="0" max="10000" required placeholder="20"></label>
+            <button class="button" type="submit">Publish Result</button>
+          </form>
+          <p class="small-muted">Only enter verified results. Duplicate player results for the same tournament are prevented.</p>
+        </div>
+      </div>
+      <div class="panel admin-tournaments"><h3>Manage tournaments</h3><div id="adminTournamentList" class="admin-list">Loading...</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">AV</span><span>ARENA<span class="brand-accent">VERSE</span></span></a><p>One Universe. Endless Battles.</p><small>© <span id="year"></span> ArenaVerse. All rights reserved.</small><small class="disclaimer">ArenaVerse is an independent community platform and is not affiliated with Garena or Free Fire.</small></footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <h3 id="modalTitle">Create a team</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
